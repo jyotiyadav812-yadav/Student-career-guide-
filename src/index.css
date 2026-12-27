@@ -27,6 +27,8 @@ body {
 @media print {
   body {
     background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .no-print {
     display: none !important;
@@ -43,5 +45,30 @@ body {
   }
   a[href]:after {
     content: "";
+  }
+  /* Print-specific roadmap styling */
+  .roadmap-step {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .roadmap-step:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  /* Hide AI badge in print */
+  .ai-badge {
+    display: none !important;
+  }
+  /* Simplify colors for print */
+  .bg-brand-50,
+  .bg-blue-50,
+  .bg-slate-50 {
+    background-color: #f8fafc !important;
+  }
+  .text-brand-700,
+  .text-slate-900 {
+    color: #1e293b !important;
   }
 }

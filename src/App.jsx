@@ -1,6 +1,34 @@
 import { useEffect, useMemo, useState } from 'react'
 import careersData from './data/careers.json'
 
+// Cached careers data (loaded once)
+const useCachedCareers = () => {
+  const [data, setData] = useState(() => {
+    try {
+      const cached = localStorage.getItem('careers_data')
+      return cached ? JSON.parse(cached) : careersData
+    } catch {
+      return careersData
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem('careers_data', JSON.stringify(careersData))
+    } catch {
+      // Ignore localStorage errors
+    }
+  }, [])
+  return data
+}
+
+// Rate limiter for API calls
+const useRateLimiter = (interval = 1000) => {
+  const [lastCall, setLastCall] = useState(0)
+  const canCall = Date.now() - lastCall >= interval
+  const recordCall = () => setLastCall(Date.now())
+  return { canCall, recordCall }
+}
+
 const CLASS_OPTIONS = [
   { value: '10th', label: '10th' },
   { value: '12th', label: '12th' },
@@ -13,6 +41,26 @@ function normalize(text) {
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+// Required fields for AI response validation
+const REQUIRED_AI_FIELDS = [
+  'overview',
+  'qualification',
+  'exams',
+  'ageLimit',
+  'physicalCriteria',
+  'roadmap',
+  'preparationTips',
+  'motivation',
+  'officialWebsite'
+]
+
+function validateAiResponse(data) {
+  if (!data || typeof data !== 'object') return false
+  return REQUIRED_AI_FIELDS.every(
+    (field) => data[field] !== undefined && data[field] !== null && data[field].toString().trim() !== ''
+  )
 }
 
 function getCareerById(id) {
@@ -160,6 +208,7 @@ function SearchBar({ value, onChange, onSearch, inputId = 'career-search' }) {
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
+            aria-label="Search career goal"
             placeholder='Try: "IPS", "mujhe doctor banna hai", "bank po kaise bane"'
             className="w-full rounded-2xl border border-blue-100 bg-white py-4 pl-11 pr-4 text-base text-slate-900 shadow-soft outline-none ring-brand-200 placeholder:text-slate-400 focus:border-brand-300 focus:ring-4"
           />
@@ -266,17 +315,23 @@ function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQue
             />
           </div>
 
+          {aiError && (
+            <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800 animate-fade-in">
+              <p className="font-medium">{aiError}</p>
+            </div>
+          )}
+
           {notFoundQuery && <NotFound query={notFoundQuery} onPick={onPickCareer} />}
 
 {notFoundQuery && aiResult && aiResult.source !== 'politely_redirect' && (
-  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900">
+  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900" aria-live="polite" aria-label="AI generated career information">
     <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
     <p dangerouslySetInnerHTML={{ __html: aiResult.overview }} />
   </div>
 )}
 
 {notFoundQuery && aiResult && aiResult.source === 'politely_redirect' && (
-  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900">
+  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900" aria-live="polite" aria-label="AI generated career information">
     <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
     <p>{aiResult.overview}</p>
   </div>
@@ -397,8 +452,9 @@ function CareerPage({ career, navigate, selectedClass, setSelectedClass }) {
           Back to careers
         </button>
         <button
-          onClick={handlePrint}
+          onClick={() => window.print()}
           className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+          aria-label="Print roadmap"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M7 8V3h10v5M7 17h10v4H7v-4zM6 17H4a1 1 0 01-1-1v-5a2 2 0 012-2h14a2 2 0 012 2v5a1 1 0 01-1 1h-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -661,6 +717,13 @@ export default function App() {
       document.getElementById('careers')?.scrollIntoView({ behavior: 'smooth' })
       return
     }
+    // Rate limit check - max 1 request per 800ms
+    if (!rateLimiter.canCall) {
+      setAiError('Wait a moment before searching again.')
+      setAiLoading(false)
+      return
+    }
+    rateLimiter.recordCall()
     const match = findCareer(q)
     if (match) {
       setNotFoundQuery('')
@@ -672,15 +735,38 @@ export default function App() {
       setAiError(null)
       setAiResult(null)
       try {
+        // Check localStorage for cached AI result
+        const cacheKey = `ai_cache_${q.toLowerCase().slice(0, 30)}`
+        const cachedAi = localStorage.getItem(cacheKey)
+        if (cachedAi) {
+          const cachedData = JSON.parse(cachedAi)
+          if (validateAiResponse(cachedData)) {
+            setAiResult(cachedData)
+            setAiLoading(false)
+            // Optionally update cache from API (commented out)
+            // const res = await fetch(`/api/career?q=${encodeURIComponent(q)}`)
+            // if (res.ok) { const data = await res.json(); localStorage.setItem(cacheKey, JSON.stringify(data)) }
+            return
+          }
+        }
+        // Make API call
         const res = await fetch(`/api/career?q=${encodeURIComponent(q)}`)
         if (!res.ok) {
           const errData = await res.json()
           throw new Error(errData.error || 'AI service error')
         }
         const data = await res.json()
-        if (data && data.ai && data.overview) {
+        // Validate AI response has all required fields
+        if (data && data.ai && validateAiResponse(data)) {
+          // Cache the result in localStorage
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(data))
+          } catch {
+            // Ignore localStorage errors
+          }
           setAiResult(data)
-        } else {
+        } else if (data && data.ai) {
+          // Invalid response, use safe defaults
           setAiResult({
             overview: 'Official notification check karein',
             qualification: 'Official notification check karein',
@@ -691,6 +777,21 @@ export default function App() {
             preparationTips: ['Official notification check karein'],
             motivation: 'Official notification check karein',
             officialWebsite: '#',
+            source: 'fallback_validation'
+          })
+        } else {
+          // No AI data returned
+          setAiResult({
+            overview: 'Kya aap kisi career ya course baare mein pooch rahe hain? Seedhe career name ya goal likh kar dikhayein.',
+            qualification: '',
+            exams: '',
+            ageLimit: '',
+            physicalCriteria: '',
+            roadmap: [],
+            preparationTips: [],
+            motivation: '',
+            officialWebsite: '#',
+            source: 'politely_redirect'
           })
         }
       } catch (err) {
