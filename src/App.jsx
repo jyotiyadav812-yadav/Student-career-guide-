@@ -268,6 +268,20 @@ function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQue
 
           {notFoundQuery && <NotFound query={notFoundQuery} onPick={onPickCareer} />}
 
+{notFoundQuery && aiResult && aiResult.source !== 'politely_redirect' && (
+  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900">
+    <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
+    <p dangerouslySetInnerHTML={{ __html: aiResult.overview }} />
+  </div>
+)}
+
+{notFoundQuery && aiResult && aiResult.source === 'politely_redirect' && (
+  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900">
+    <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
+    <p>{aiResult.overview}</p>
+  </div>
+)}
+
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-blue-100 bg-white/80 p-4">
               <p className="text-sm font-semibold text-slate-900">Simple language</p>
@@ -625,6 +639,9 @@ export default function App() {
   const { route, navigate } = useHashRoute()
   const [searchValue, setSearchValue] = useState('')
   const [notFoundQuery, setNotFoundQuery] = useState('')
+  const [aiResult, setAiResult] = useState(null)
+  const [aiLoading, setAiLoading] = useState(false)
+  const [aiError, setAiError] = useState(null)
   const [selectedClass, setSelectedClass] = useState('10th')
 
   // Scroll to top on route change
@@ -637,7 +654,7 @@ export default function App() {
     return null
   }, [route])
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     const q = searchValue.trim()
     if (!q) {
       setNotFoundQuery('')
@@ -650,6 +667,65 @@ export default function App() {
       navigate(`/career/${match.id}`)
     } else {
       setNotFoundQuery(q)
+      // Show AI-generated info for the query (if it looks like a career/study query)
+      setAiLoading(true)
+      setAiError(null)
+      setAiResult(null)
+      try {
+        const res = await fetch(`/api/career?q=${encodeURIComponent(q)}`)
+        if (!res.ok) {
+          const errData = await res.json()
+          throw new Error(errData.error || 'AI service error')
+        }
+        const data = await res.json()
+        if (data && data.ai && data.overview) {
+          setAiResult(data)
+        } else {
+          setAiResult({
+            overview: 'Official notification check karein',
+            qualification: 'Official notification check karein',
+            exams: 'Official notification check karein',
+            ageLimit: 'Official notification check karein',
+            physicalCriteria: 'Official notification check karein',
+            roadmap: ['Official notification check karein'],
+            preparationTips: ['Official notification check karein'],
+            motivation: 'Official notification check karein',
+            officialWebsite: '#',
+          })
+        }
+      } catch (err) {
+        console.error(err)
+        setAiError(err.message || 'AI service unavailable')
+        // Show polite message if query not about studies/career
+        if (!/engineer|doctor|teacher|lawyer|ips|ias|bank|ca|web|developer|computer|maths|science|medical|engineering|police|army|law|management|mba|btech|mbbs|neet|jeet|clat|ctet|upsc/.test(q.toLowerCase())) {
+          setAiResult({
+            overview: 'Kya aap kisi career ya course baare mein pooch rahe hain? Seedhe career name ya goal likh kar dikhayein.',
+            qualification: '',
+            exams: '',
+            ageLimit: '',
+            physicalCriteria: '',
+            roadmap: [],
+            preparationTips: [],
+            motivation: '',
+            officialWebsite: '#',
+            source: 'politely_redirect'
+          })
+        } else {
+          setAiResult({
+            overview: 'AI service currently unavailable. Kripya thora baad mein try karein.',
+            qualification: '',
+            exams: '',
+            ageLimit: '',
+            physicalCriteria: '',
+            roadmap: [],
+            preparationTips: [],
+            motivation: '',
+            officialWebsite: '#',
+          })
+        }
+      } finally {
+        setAiLoading(false)
+      }
       // keep user on home and show not-found
       if (route.name !== 'home') navigate('/')
       setTimeout(() => {
