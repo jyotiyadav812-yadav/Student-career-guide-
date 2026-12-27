@@ -1,0 +1,558 @@
+[
+  {
+    "id": "ips",
+    "name": "IPS Officer",
+    "icon": "🛡️",
+    "tagline": "Police service mein desh ki suraksha aur kanoon vyavastha sambhalo.",
+    "keywords": ["ips", "indian police service", "police", "police officer", "sp", "dsp", "mujhe ips banna hai", "ips kaise bane", "ips officer", "police mein jana hai"],
+    "whatIs": "IPS (Indian Police Service) ek All India Service hai. IPS officers police force ko lead karte hain, law and order maintain karte hain, crime investigate karwate hain, aur public safety ensure karte hain. Posting SP, SSP, DIG, IG, DGP jaise roles mein hoti hai.",
+    "qualification": "Graduation (kisi bhi stream se) ek recognized university se. Final year students bhi UPSC CSE ke liye apply kar sakte hain (conditions apply).",
+    "exam": {
+      "name": "UPSC Civil Services Examination (CSE)",
+      "stages": [
+        "Prelims - 2 objective papers (General Studies + CSAT). CSAT qualifying hai.",
+        "Mains - 9 descriptive papers (Essay, GS I-IV, Optional I-II, Language papers).",
+        "Personality Test (Interview) - UPSC board ke saamne.",
+        "Service allocation - rank, preference aur medical/physical standards ke basis par."
+      ]
+    },
+    "ageLimit": "General: 21-32 years. OBC: 21-35 years. SC/ST: 21-37 years. PwBD: category ke hisaab se extra relaxation. (Exact limits ke liye official notification dekhein.)",
+    "attempts": "General: 6 attempts. OBC: 9 attempts. SC/ST: attempts par upper age tak koi fixed limit nahi (notification check karein). PwBD: category wise alag. Hamesha latest UPSC notification confirm karein.",
+    "physical": [
+      "Height (Male): generally 165 cm (General/OBC/SC), 160 cm (ST) - category/state norms apply.",
+      "Height (Female): generally 150 cm (General/OBC/SC), 145 cm (ST) - category/state norms apply.",
+      "Chest (Male): minimum 84 cm with expansion (rules apply).",
+      "Eyesight: 6/6 or 6/9 distant vision (better eye), standards strict hote hain.",
+      "Color blindness aur night blindness usually not allowed for IPS.",
+      "Medical fitness UPSC/central medical board ke rules ke hisaab se. Exact criteria official notification mein check karein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th achhe se pass karo, kisi bhi stream se aage ja sakte ho.",
+        "NCERT books padhna start karo (History, Geography, Polity basics).",
+        "Daily newspaper reading ki habit banao (headlines + editorials).",
+        "Fitness par dhyan do - running, sports, healthy routine."
+      ],
+      "12th": [
+        "12th complete karo (Arts/Humanities helpful hai, par koi bhi stream allowed hai).",
+        "NCERT 11th-12th books dhyan se padho - yeh UPSC ka base hai.",
+        "Writing practice shuru karo - simple answers aur notes banao.",
+        "Physical fitness maintain rakho (running, stamina)."
+      ],
+      "Graduation": [
+        "Graduation complete karo (koi bhi subject).",
+        "UPSC CSE syllabus download karke samjho.",
+        "Prelims + Mains ki integrated preparation karo (NCERT + standard books).",
+        "Optional subject choose karo aur uski tayari karo.",
+        "Mock tests, previous year papers aur answer writing practice regular rakho.",
+        "Current affairs daily padho aur notes banao.",
+        "Form bharte time IPS ko preference mein rakho; medical/physical standards bhi meet karo."
+      ]
+    },
+    "tips": [
+      "NCERT 6-12 ko strong banao - yeh sabse solid foundation hai.",
+      "Daily current affairs padho aur monthly revise karo.",
+      "Answer writing practice early start karo, sirf padhte mat raho.",
+      "PYQs (previous year questions) se exam ka pattern samjho.",
+      "Physical fitness ko ignore mat karo - IPS ke liye zaroori hai."
+    ],
+    "dailyPlan": "6-8 ghante: 2 ghante NCERT/GS, 2 ghante optional, 1 ghanta current affairs, 1 ghanta answer writing, 1 ghanta revision/test. 30-45 min exercise daily.",
+    "motivation": "IPS banna mushkil hai, par impossible nahi. Roz thoda-thoda padhai aur discipline se bada result milta hai. Apne pace par mehnat karte raho.",
+    "officialLink": "https://upsc.gov.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "ias",
+    "name": "IAS Officer",
+    "icon": "🏛️",
+    "tagline": "District aur desh ki administration mein leadership role.",
+    "keywords": ["ias", "indian administrative service", "collector", "dm", "district magistrate", "mujhe ias banna hai", "ias kaise bane", "ias officer", "collector kaise bane", "upsc"],
+    "whatIs": "IAS (Indian Administrative Service) India ki top civil service hai. IAS officers district administration, policy making, aur government schemes ke implementation mein kaam karte hain. Roles jaise SDM, DM/Collector, Commissioner, Secretary milte hain.",
+    "qualification": "Graduation (kisi bhi stream se) ek recognized university se. Final year students bhi apply kar sakte hain (UPSC rules ke hisaab se).",
+    "exam": {
+      "name": "UPSC Civil Services Examination (CSE)",
+      "stages": [
+        "Prelims - 2 objective papers (General Studies + CSAT). CSAT qualifying hai.",
+        "Mains - 9 descriptive papers (Essay, GS I-IV, Optional I-II, Language papers).",
+        "Personality Test (Interview).",
+        "Final merit list aur service allocation rank/preference ke basis par."
+      ]
+    },
+    "ageLimit": "General: 21-32 years. OBC: 21-35 years. SC/ST: 21-37 years. PwBD: category ke hisaab se extra relaxation. (Exact limits official notification mein dekhein.)",
+    "attempts": "General: 6 attempts. OBC: 9 attempts. SC/ST: upper age tak attempts allowed (notification check karein). PwBD: category wise rules. Latest UPSC notification confirm karein.",
+    "physical": [
+      "IAS ke liye basic medical fitness required hoti hai (UPSC medical rules).",
+      "IPS jaisa strict physical measurement nahi, par medical examination hota hai.",
+      "Exact medical standards ke liye UPSC notification dekhein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein strong basics banao - specially Social Science aur English.",
+        "NCERT books padhna aur samajhna start karo.",
+        "Newspaper reading habit banao.",
+        "Apni writing aur communication skills improve karo."
+      ],
+      "12th": [
+        "12th complete karo (koi bhi stream). Arts helpful ho sakta hai, par zaroori nahi.",
+        "NCERT 11th-12th ko deeply padho.",
+        "Current affairs mein interest banao (national/international issues).",
+        "Notes banana seekho."
+      ],
+      "Graduation": [
+        "Graduation complete karo. Subject aisa lo jisme interest ho (optional ke liye bhi useful).",
+        "UPSC syllabus ko apna roadmap banao.",
+        "Standard books + NCERT se GS prepare karo.",
+        "Optional subject choose karke uski deep preparation karo.",
+        "Daily answer writing aur mock tests do.",
+        "Interview ke liye apne opinions clear aur balanced rakho."
+      ]
+    },
+    "tips": [
+      "Syllabus ko baar-baar padho - preparation ka compass wahi hai.",
+      "Limited resources, multiple revision - yeh best strategy hai.",
+      "Answer writing aur time management practice karo.",
+      "Current affairs ko static syllabus se connect karo.",
+      "Consistency zyada important hai than long study hours kabhi-kabhi."
+    ],
+    "dailyPlan": "6-8 ghante: 2 ghante GS static, 2 ghante optional, 1 ghanta current affairs, 1 ghanta answer writing, 1-2 ghante revision/mock test.",
+    "motivation": "IAS ka safar lamba hai, lekin har din ki mehnat count hoti hai. Compare kam karo, apni preparation par focus rakho.",
+    "officialLink": "https://upsc.gov.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "doctor",
+    "name": "Doctor (MBBS)",
+    "icon": "🩺",
+    "tagline": "Logon ki sehat ka khayal rakho aur lives bachao.",
+    "keywords": ["doctor", "mbbs", "medical", "neet", "mujhe doctor banna hai", "doctor kaise bane", "physician", "surgeon", "medical field", "daktar"],
+    "whatIs": "Doctor banne ka matlab hai patients ka diagnosis, treatment aur care karna. MBBS basic medical degree hai. Iske baad MD/MS ya specialization ki ja sakti hai. Doctors hospitals, clinics, research aur public health mein kaam karte hain.",
+    "qualification": "10+2 (Physics, Chemistry, Biology/Biotechnology) with English. Minimum marks aur eligibility NTA/medical counselling rules ke hisaab se hoti hai - official notification check karein.",
+    "exam": {
+      "name": "NEET-UG (National Eligibility cum Entrance Test)",
+      "stages": [
+        "NEET-UG exam - single national level entrance test (Physics, Chemistry, Biology).",
+        "Counselling - MCC (All India Quota) aur State counselling ke through seat allotment.",
+        "MBBS course - 5.5 years (4.5 years study + 1 year internship).",
+        "PG ke liye NEET-PG (specialization)."
+      ]
+    },
+    "ageLimit": "Minimum age generally 17 years by 31 December of admission year. Upper age limit rules time-to-time change ho sakte hain - latest NTA/NEET bulletin check karein.",
+    "attempts": "NEET-UG ke attempts par filhaal koi fixed limit nahi hai (NTA rules ke hisaab se). Hamesha latest bulletin confirm karein.",
+    "physical": [
+      "Medical fitness college/admission norms ke hisaab se required hoti hai.",
+      "Kuch specific disabilities par eligibility rules apply ho sakte hain - NMC/NTA guidelines dekhein.",
+      "Exact criteria ke liye official counselling/college guidelines check karein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein Science aur Maths mein strong base banao.",
+        "Biology concepts ko achhe se samjho, ratta kam lagao.",
+        "Good study habits aur time management develop karo."
+      ],
+      "12th": [
+        "11th-12th mein PCB (Physics, Chemistry, Biology) lo.",
+        "NCERT Biology, Chemistry ko line-by-line padho - NEET ka main base NCERT hai.",
+        "Regular MCQ practice aur mock tests do.",
+        "NEET-UG ke liye form aur syllabus NTA website par check karo."
+      ],
+      "Graduation": [
+        "MBBS mein admission ke baad 5.5 saal ki padhai aur internship complete karo.",
+        "Clinical skills aur practical knowledge par focus karo.",
+        "Specialization chahiye to NEET-PG ki preparation karo.",
+        "Doctor banne ke baad state medical council registration zaroori hota hai."
+      ]
+    },
+    "tips": [
+      "NCERT Biology ko sabse zyada priority do.",
+      "Physics aur Chemistry ke formulas/concepts ka regular revision karo.",
+      "Previous year NEET papers solve karo.",
+      "Galtiyon ka notebook banao aur revise karo.",
+      "Health aur sleep ka dhyan rakho - long preparation mein yeh important hai."
+    ],
+    "dailyPlan": "6-8 ghante: 2.5 ghante Biology, 2 ghante Chemistry, 1.5 ghante Physics, 1 ghanta MCQ practice/revision, 1 ghanta test analysis.",
+    "motivation": "Doctor banna ek zimmedari wala career hai. Mehnat lambi hai, par impact bhi bahut bada hai. Step by step chaloge to zaroor pahunchoge.",
+    "officialLink": "https://neet.nta.nic.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "icon": "⚙️",
+    "tagline": "Technology aur engineering se problems solve karo.",
+    "keywords": ["engineer", "engineering", "btech", "jee", "iit", "nit", "mujhe engineer banna hai", "engineer kaise bane", "software engineer", "civil engineer", "mechanical engineer"],
+    "whatIs": "Engineer wo professional hota hai jo science aur maths use karke real-world problems solve karta hai. Branches jaise Computer Science, Mechanical, Civil, Electrical, Electronics etc. hoti hain. Engineers companies, government, startups aur research mein kaam karte hain.",
+    "qualification": "10+2 with Physics, Mathematics aur ek optional subject (jaise Chemistry). B.Tech/BE ke liye entrance exam ya state/college admission process hota hai.",
+    "exam": {
+      "name": "JEE Main / JEE Advanced (aur state exams)",
+      "stages": [
+        "JEE Main - NITs, IIITs aur kai colleges ke liye entrance (NTA conduct karta hai).",
+        "JEE Advanced - IITs ke liye (JEE Main top qualifiers ke liye).",
+        "Counselling - JoSAA/CSAB ya state counselling se seat allotment.",
+        "B.Tech/BE - generally 4 saal ka course."
+      ]
+    },
+    "ageLimit": "JEE Main/Advanced ke liye age aur attempt rules NTA/IIT brochure mein diye hote hain. Yeh har saal change ho sakte hain - latest official brochure check karein.",
+    "attempts": "JEE Main aur JEE Advanced ke attempts/years limit specific rules par depend karti hai. Latest NTA/JEE Advanced brochure zaroor check karein.",
+    "physical": [
+      "Engineering courses ke liye generally koi special physical test nahi hota.",
+      "Kuch specific branches (jaise Mining) ya defence-related roles mein medical/physical norms ho sakte hain.",
+      "PwD reservation/eligibility ke liye official guidelines dekhein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein Maths aur Science strong karo.",
+        "Logical thinking aur problem solving practice karo.",
+        "Computer basics seekhna start karo (bonus)."
+      ],
+      "12th": [
+        "11th-12th mein PCM (Physics, Chemistry, Maths) lo.",
+        "Concepts clear rakho, especially Maths aur Physics.",
+        "JEE Main/Advanced ya state entrance ke liye practice karo.",
+        "Previous year papers aur mock tests do."
+      ],
+      "Graduation": [
+        "B.Tech/BE mein apni branch choose karo interest ke hisaab se.",
+        "Projects, internships aur practical skills par focus karo.",
+        "Coding/technical skills build karo (branch ke hisaab se).",
+        "Campus placement ya higher studies (GATE/M.Tech/MS) ka plan banao."
+      ]
+    },
+    "tips": [
+      "Maths roz practice karo - speed aur accuracy dono zaroori hain.",
+      "Concept samjho, sirf formulas ratta mat maaro.",
+      "Mock tests se time management seekho.",
+      "Weak topics ko list karke regular revise karo.",
+      "Sirf college name nahi, skills bhi build karo."
+    ],
+    "dailyPlan": "6-8 ghante: 2 ghante Maths, 2 ghante Physics, 1.5 ghante Chemistry, 1 ghanta problem practice, 1 ghanta revision/mock test.",
+    "motivation": "Engineering mein curiosity sabse badi strength hai. Galtiyon se seekho aur projects banate raho - wahi tumhe real engineer banayega.",
+    "officialLink": "https://jeemain.nta.nic.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "teacher",
+    "name": "Teacher",
+    "icon": "📚",
+    "tagline": "Students ka future shape karo, knowledge share karke.",
+    "keywords": ["teacher", "teacher kaise bane", "mujhe teacher banna hai", "teaching", "ctet", "tet", "b.ed", "school teacher", "shikshak"],
+    "whatIs": "Teacher students ko padhate hain, guide karte hain aur unka overall development support karte hain. School teacher banne ke liye graduation + B.Ed/D.El.Ed aur TET/CTET jaise exams common hain. Levels: Primary, TGT, PGT.",
+    "qualification": "Primary ke liye generally D.El.Ed/B.El.Ed + TET. TGT/PGT ke liye Graduation/Post-Graduation + B.Ed + relevant eligibility test. Exact eligibility post/board ke hisaab se alag hoti hai.",
+    "exam": {
+      "name": "CTET / State TET / KVS-NVS / DSSSB (post ke hisaab se)",
+      "stages": [
+        "CTET ya State TET - teaching eligibility test (Paper I: Class 1-5, Paper II: Class 6-8).",
+        "Recruitment exam - jaise KVS, NVS, DSSSB, State vacancy exams (post wise).",
+        "Document verification aur kabhi-kabhi demo/interview (recruiting body ke rules par).",
+        "Appointment aur training (jahan applicable ho)."
+      ]
+    },
+    "ageLimit": "Teaching eligibility tests (CTET) mein usually upper age limit nahi hoti, par recruitment exams mein age limit hoti hai. KVS/NVS/State vacancy notification check karein.",
+    "attempts": "CTET/TET ke attempts par usually limit nahi hoti (rules check karein). Recruitment exams ke attempts/age rules alag hote hain.",
+    "physical": [
+      "Teaching jobs mein generally strict physical test nahi hota.",
+      "Basic medical fitness aur document verification required hoti hai.",
+      "Specific post ki official notification check karein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th achhe se pass karo aur apni favourite subject identify karo.",
+        "Communication skills aur patience develop karo.",
+        "Basics strong rakho - jo subject padhana hai usmein interest banao."
+      ],
+      "12th": [
+        "12th apne interest ke subject/stream se complete karo.",
+        "Primary teacher banna hai to D.El.Ed ka option explore karo.",
+        "Senior classes ke liye graduation ki planning karo."
+      ],
+      "Graduation": [
+        "Graduation complete karo (jis subject mein teacher banna hai).",
+        "B.Ed/D.El.Ed (jaise required ho) complete karo.",
+        "CTET/State TET qualify karo.",
+        "KVS/NVS/State teaching vacancies ke liye apply karo aur tayari karo."
+      ]
+    },
+    "tips": [
+      "Apne subject ko conceptually strong rakho - students sawal zaroor puchte hain.",
+      "Child pedagogy aur teaching methods samjho.",
+      "Previous year CTET/TET papers practice karo.",
+      "Simple language mein explain karna seekho.",
+      "Regular reading habit rakho."
+    ],
+    "dailyPlan": "4-6 ghante: 2 ghante subject study, 1 ghanta pedagogy, 1 ghanta previous year questions, 1 ghanta revision/notes, 30 min reading practice.",
+    "motivation": "Ek achha teacher sirf syllabus nahi padhata, confidence bhi deta hai. Aapka patience aur consistency hi aapki sabse badi strength hai.",
+    "officialLink": "https://ctet.nic.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "lawyer",
+    "name": "Lawyer",
+    "icon": "⚖️",
+    "tagline": "Kanoon ki samajh se logon ko justice dilane mein madad karo.",
+    "keywords": ["lawyer", "advocate", "law", "llb", "clat", "judge", "mujhe lawyer banna hai", "lawyer kaise bane", "vakil", "court"],
+    "whatIs": "Lawyer (Advocate) legal advice deta hai, documents draft karta hai aur court mein clients ko represent karta hai. Lawyers criminal, civil, corporate, family, tax jaise areas mein kaam kar sakte hain. Law padhne ke baad litigation, corporate job, judiciary ya government services ke options hote hain.",
+    "qualification": "5-year LLB ke liye 12th pass. 3-year LLB ke liye graduation required. College aur exam ke hisaab se eligibility criteria alag ho sakta hai.",
+    "exam": {
+      "name": "CLAT / AILET / State Law Entrance (college ke hisaab se)",
+      "stages": [
+        "Law entrance exam - CLAT, AILET ya state/university exam.",
+        "Counselling/admission process aur college allotment.",
+        "LLB course complete karo (5-year ya 3-year).",
+        "State Bar Council mein enrolment aur All India Bar Examination (AIBE) jahan applicable ho."
+      ]
+    },
+    "ageLimit": "CLAT/LLB admissions ke liye age limit rules Bar Council/consortium guidelines par depend karte hain. Latest official notification check karein.",
+    "attempts": "Law entrance exams ke attempts par usually fixed limit nahi hoti, par eligibility rules change ho sakte hain. Official notification confirm karein.",
+    "physical": [
+      "Lawyer banne ke liye koi special physical test nahi hota.",
+      "Basic fitness aur good communication skills helpful hain.",
+      "Specific college/course eligibility official notice mein dekhein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein English, Social Science aur reading habit strong banao.",
+        "Debate, writing aur general awareness par focus karo.",
+        "Current affairs padhna shuru karo."
+      ],
+      "12th": [
+        "12th kisi bhi stream se complete karo (Arts/Commerce/Science sab allowed).",
+        "CLAT/AILET jaise exams ki preparation karo (English, reasoning, GK, legal aptitude).",
+        "Reading speed aur comprehension improve karo."
+      ],
+      "Graduation": [
+        "5-year LLB (12th ke baad) ya 3-year LLB (graduation ke baad) complete karo.",
+        "Internships courts/law firms mein karo.",
+        "Bar Council mein enroll karo aur AIBE rules follow karo.",
+        "Practice area choose karo (litigation/corporate/judiciary prep etc.)."
+      ]
+    },
+    "tips": [
+      "Daily newspaper aur legal news padho.",
+      "Reading comprehension aur logical reasoning practice karo.",
+      "Bare Acts aur basic legal concepts samajhne ki aadat banao.",
+      "Internships ko seriously lo - real learning wahi hoti hai.",
+      "Communication clear aur confident rakho."
+    ],
+    "dailyPlan": "4-6 ghante: 1.5 ghante English/reading, 1.5 ghante reasoning/legal aptitude, 1 ghanta GK/current affairs, 1 ghanta revision/mock test.",
+    "motivation": "Law mein success ka shortcut nahi hota, par strong reading habit aur patience tumhe aage le jata hai. Apni awaaz ko facts ke saath strong banao.",
+    "officialLink": "https://consortiumofnlus.ac.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "army-officer",
+    "name": "Army Officer",
+    "icon": "🎖️",
+    "tagline": "Indian Army mein desh ki seva aur leadership.",
+    "keywords": ["army", "army officer", "nda", "cds", "indian army", "fauji", "soldier officer", "mujhe army join karna hai", "army kaise join kare", "defence"],
+    "whatIs": "Indian Army Officer desh ki defence, leadership aur operations mein role nibhata hai. Officer banne ke popular entries NDA, CDS, Technical Entry, NCC Special Entry etc. hain. Training academies jaise NDA, IMA, OTA mein hoti hai.",
+    "qualification": "Entry ke hisaab se alag: NDA ke liye 12th pass (Army wing ke liye koi bhi stream, Air Force/Navy ke liye PCM required). CDS ke liye graduation. Exact eligibility entry/notification par depend karti hai.",
+    "exam": {
+      "name": "NDA / CDS (UPSC) aur SSB Interview",
+      "stages": [
+        "Written exam - NDA ya CDS (UPSC conduct karta hai).",
+        "SSB Interview - 5 din ka selection process (screening, psychological tests, GTO, interview).",
+        "Medical examination - military medical standards.",
+        "Merit list aur training academy joining (NDA/IMA/OTA etc.)."
+      ]
+    },
+    "ageLimit": "NDA aur CDS ke liye age limits specific hoti hain aur notification mein clearly di hoti hain. Generally NDA young candidates ke liye hota hai aur CDS graduation ke baad. Exact age range latest UPSC notification mein check karein.",
+    "attempts": "Attempts ki fixed count usually nahi hoti; aap age limit ke andar jab tak eligible ho apply kar sakte ho. Official notification confirm karein.",
+    "physical": [
+      "Height/weight standards entry aur gender/category ke hisaab se apply hote hain.",
+      "Good eyesight aur medical fitness zaroori hai (colour vision, hearing etc. ke rules).",
+      "Running, push-ups aur stamina important hain (SSB/academy training ke liye).",
+      "Exact physical/medical standards official notification mein dekhein: 'Please check the official notification'."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein fitness aur discipline ki habit banao.",
+        "Maths aur English strong karo (NDA written ke liye useful).",
+        "Sports/running regularly karo."
+      ],
+      "12th": [
+        "12th complete karo. NDA ke liye PCM zaroori hai Air Force/Navy wing ke liye; Army wing ke liye broader eligibility hai (notification check karein).",
+        "NDA written ki preparation karo (Maths + GAT).",
+        "Physical fitness aur basic communication skills improve karo."
+      ],
+      "Graduation": [
+        "Graduation ke baad CDS exam ke through apply kar sakte ho.",
+        "SSB ki tayari karo - personality, group tasks, confidence.",
+        "Medical standards meet karo aur running/stamina maintain rakho.",
+        "Academy training complete karke officer bante ho."
+      ]
+    },
+    "tips": [
+      "Fitness ko daily routine ka part banao, last minute nahi.",
+      "NDA/CDS maths aur English regular practice karo.",
+      "SSB ke liye honest aur confident raho - fake personality kaam nahi karti.",
+        "Current affairs aur basic defence awareness rakho.",
+      "Medical issues ko pehle se samjho aur official standards check karo."
+    ],
+    "dailyPlan": "5-7 ghante: 2 ghante Maths/GS, 1 ghanta English, 1 ghanta current affairs, 1-2 ghante physical training (running + exercise), 30 min revision.",
+    "motivation": "Army officer banna discipline aur service ka commitment hai. Roz ka chhota effort - padhai aur fitness dono mein - aapko ready banata hai.",
+    "officialLink": "https://upsc.gov.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "bank-po",
+    "name": "Bank PO",
+    "icon": "🏦",
+    "tagline": "Banking sector mein officer ban kar finance aur public service ka kaam.",
+    "keywords": ["bank po", "bank", "po", "sbi po", "ibps po", "bank officer", "banking", "mujhe bank po banna hai", "bank po kaise bane", "probationary officer"],
+    "whatIs": "Bank PO (Probationary Officer) public sector bank mein entry-level officer post hai. PO customer service, loans, accounts, branch operations aur management tasks handle karta hai. Experience ke saath promotion se higher roles milte hain.",
+    "qualification": "Graduation (kisi bhi stream) ek recognized university se. Kuch exams mein age/percentage rules alag ho sakte hain - official notification check karein.",
+    "exam": {
+      "name": "IBPS PO / SBI PO (major exams)",
+      "stages": [
+        "Prelims - objective exam (English, Quant, Reasoning).",
+        "Mains - objective + descriptive (GK/Banking awareness, Reasoning, Quant, English).",
+        "Interview / Psychometric + Interview (exam ke hisaab se).",
+        "Final selection, document verification aur medical/fitness as per bank rules."
+      ]
+    },
+    "ageLimit": "Generally 20-30 years (IBPS PO) aur SBI PO mein bhi similar range hoti hai, with category relaxation. Exact age limits latest notification mein check karein.",
+    "attempts": "IBPS PO/SBI PO mein usually attempts limit nahi hoti; age limit apply hoti hai. Latest official notification confirm karein.",
+    "physical": [
+      "Bank PO ke liye strict physical test nahi hota.",
+      "Basic medical fitness required ho sakti hai as per bank policy.",
+      "Exact requirements official notification mein dekhein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein Maths aur English basics strong karo.",
+        "Calculation speed improve karne ki habit banao.",
+        "General awareness mein interest lo."
+      ],
+      "12th": [
+        "12th kisi bhi stream se complete karo (Commerce helpful, par zaroori nahi).",
+        "Basic accounting/economy terms samajhna shuru karo.",
+        "Reading habit aur English vocabulary build karo."
+      ],
+      "Graduation": [
+        "Graduation complete karo.",
+        "IBPS PO/SBI PO syllabus samjho (Quant, Reasoning, English, GA).",
+        "Daily mock tests aur speed practice karo.",
+        "Banking awareness aur current affairs regular padho.",
+        "Prelims clear karke Mains aur interview ki tayari karo."
+      ]
+    },
+    "tips": [
+      "Speed + accuracy ka balance banao - mock tests se hi aayega.",
+        "Daily current affairs aur banking awareness notes banao.",
+      "Reasoning puzzles aur Quant shortcuts practice karo.",
+      "English mein reading comprehension daily karo.",
+      "Previous year papers se question level samjho."
+    ],
+    "dailyPlan": "4-6 ghante: 1.5 ghante Quant, 1.5 ghante Reasoning, 1 ghanta English, 1 ghanta GA/Banking awareness + mock test analysis.",
+    "motivation": "Bank PO exam mein consistency aur practice sabse important hai. Roz mock test analysis karoge to speed aur confidence dono badhenge.",
+    "officialLink": "https://www.ibps.in",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "ca",
+    "name": "Chartered Accountant (CA)",
+    "icon": "🧮",
+    "tagline": "Accounts, tax aur finance ke expert bano.",
+    "keywords": ["ca", "chartered accountant", "accountant", "icai", "mujhe ca banna hai", "ca kaise bane", "commerce", "accounts"],
+    "whatIs": "Chartered Accountant (CA) finance, accounting, auditing, taxation aur business advisory ka expert hota hai. CAs companies, firms ya apni practice mein kaam karte hain. CA course ICAI conduct karta hai aur isme multiple levels aur practical training hoti hai.",
+    "qualification": "CA Foundation ke liye 12th pass (commerce preferred, par other streams bhi allowed with conditions). Graduation route (Direct Entry) bhi hota hai - ICAI rules check karein.",
+    "exam": {
+      "name": "ICAI CA Course (Foundation, Intermediate, Final)",
+      "stages": [
+        "CA Foundation - entry level exam (12th ke baad).",
+        "CA Intermediate - Foundation clear karne ke baad ya Direct Entry route se.",
+        "Articleship/Practical Training - ICAI rules ke hisaab se (duration rules update ho sakte hain).",
+        "CA Final - training aur exams complete karke CA bante ho."
+      ]
+    },
+    "ageLimit": "CA course mein generally age limit nahi hoti. Eligibility aur route ICAI rules par depend karte hain - official website check karein.",
+    "attempts": "CA exams ke attempts par fixed limit nahi hoti, par registration/exam cycle rules ICAI ke hote hain. Latest ICAI notification check karein.",
+    "physical": [
+      "CA ke liye koi physical test nahi hota.",
+      "Lambi study hours aur focus zaroori hai.",
+      "Eligibility details ICAI website par confirm karein."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein Maths aur basic accounting concepts par focus karo.",
+        "Logical thinking aur accuracy develop karo.",
+        "Commerce field ko explore karo."
+      ],
+      "12th": [
+        "12th Commerce with Maths/Accounts lena helpful hai.",
+        "Accounts, Economics aur Business Studies strong karo.",
+        "CA Foundation ki registration aur preparation plan karo (ICAI rules ke hisaab se)."
+      ],
+      "Graduation": [
+        "Foundation/Direct Entry route se Intermediate clear karo.",
+        "Articleship/practical training complete karo (ICAI ke current rules follow karo).",
+        "CA Final ki tayari karo aur pass karo.",
+        "ICAI membership lekar practice ya job start karo."
+      ]
+    },
+    "tips": [
+      "Accounts concepts ko daily practice karo - theory + questions dono.",
+      "ICAI study material ko primary source banao.",
+      "Revision multiple times karo, especially law/tax.",
+      "Mock tests aur past papers solve karo.",
+      "Articleship mein practical learning ko seriously lo."
+    ],
+    "dailyPlan": "6-8 ghante: 2 ghante Accounts/Practical subject, 2 ghante Law/Tax theory, 1 ghanta MCQ/practice, 1-2 ghante revision.",
+    "motivation": "CA tough hai, but doable hai. Regular study aur discipline se hi clear hota hai. Apni speed se lage raho, give up mat karo.",
+    "officialLink": "https://www.icai.org",
+    "lastVerified": "2026-05-01"
+  },
+  {
+    "id": "web-developer",
+    "name": "Web Developer",
+    "icon": "💻",
+    "tagline": "Websites aur web apps banao - skills se career banao.",
+    "keywords": ["web developer", "developer", "coding", "programming", "website", "software", "mujhe web developer banna hai", "web developer kaise bane", "frontend", "backend", "full stack"],
+    "whatIs": "Web Developer websites aur web applications banata hai. Frontend (jo user dekhta hai), Backend (server/database logic), ya Full Stack (dono) mein kaam hota hai. Is field mein skills aur projects bahut matter karte hain.",
+    "qualification": "No single mandatory degree. 12th ke baad BCA/B.Tech/any degree helpful hai, but skills + portfolio sabse important hain. Online courses, certifications aur projects se bhi entry possible hai.",
+    "exam": {
+      "name": "No single entrance exam (skill-based career)",
+      "stages": [
+        "Basics seekho: HTML, CSS, JavaScript.",
+        "Ek framework seekho (jaise React) aur projects banao.",
+        "Git/GitHub, responsive design aur basics of backend/databases samjho.",
+        "Portfolio banao, internships/freelance/projects se experience lo, phir jobs apply karo."
+      ]
+    },
+    "ageLimit": "Is career mein koi fixed age limit nahi hai. Aap kabhi bhi start kar sakte ho.",
+    "attempts": "No exam attempts limit. Learning aur projects par depend karta hai.",
+    "physical": [
+      "Koi physical test nahi.",
+      "Lambi screen time ho sakti hai - posture aur eye care ka dhyan rakho.",
+      "Consistent practice zaroori hai."
+    ],
+    "roadmap": {
+      "10th": [
+        "10th mein computer basics aur typing practice shuru karo.",
+        "Maths aur logical thinking strong karo.",
+        "Free resources se HTML/CSS explore karo."
+      ],
+      "12th": [
+        "12th complete karo (koi bhi stream). PCM helpful hai but required nahi.",
+        "JavaScript basics seekho aur chhote projects banao.",
+        "Decide karo: degree (BCA/B.Tech) ya skill-first route."
+      ],
+      "Graduation": [
+        "BCA/B.Tech/any graduation ke saath web skills build karo.",
+        "React + backend basics (Node/DB) seekho.",
+        "3-5 real projects portfolio mein daalo.",
+        "Internship/freelance se experience lo aur job apply karo."
+      ]
+    },
+    "tips": [
+      "Sirf tutorials mat dekho - khud code likho aur projects banao.",
+      "Ek stack choose karo aur usme strong bano (jaise React).",
+      "GitHub par apna kaam upload karo.",
+      "Basics strong rakho: HTML, CSS, JS.",
+      "Dusron ka code padho aur chhote improvements karo."
+    ],
+    "dailyPlan": "2-4 ghante: 1 ghanta concept learning, 1.5 ghante coding practice/project, 30 min revision/debugging, 30 min reading docs.",
+    "motivation": "Web development mein degree se zyada skills dikhti hain. Roz code likhoge to progress pakka dikhega. Start small, build daily.",
+    "officialLink": "https://developer.mozilla.org/",
+    "lastVerified": "2026-05-01"
+  }
+]
