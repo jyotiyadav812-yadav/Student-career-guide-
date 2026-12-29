@@ -39,11 +39,22 @@ const REQUIRED_AI_FIELDS = [
   'officialWebsite'
 ]
 
+const AI_PLACEHOLDER = 'Official notification check karein'
+
 function validateAiResponse(data) {
   if (!data || typeof data !== 'object') return false
+  if (typeof data.answer === 'string' && data.answer.trim()) return true
   return REQUIRED_AI_FIELDS.every(
     (field) => data[field] !== undefined && data[field] !== null && data[field].toString().trim() !== ''
   )
+}
+
+function hashString(value) {
+  let hash = 0
+  for (let i = 0; i < value.length; i += 1) {
+    hash = (hash * 31 + value.charCodeAt(i)) | 0
+  }
+  return Math.abs(hash).toString(36)
 }
 
 function getCareerById(id) {
@@ -300,7 +311,11 @@ function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQue
 
           {aiError && (
             <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800 animate-fade-in">
-              <p className="font-medium">{aiError}</p>
+              <p className="font-medium">
+                {aiError.includes('GROQ_API_KEY')
+                  ? 'AI service configured nahi hai. Dev server ke environment mein GROQ_API_KEY check karein.'
+                  : aiError}
+              </p>
             </div>
           )}
 
@@ -318,8 +333,56 @@ function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQue
               aria-live="polite"
               aria-label="AI generated career information"
             >
-              <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
-              <p>{aiResult.overview}</p>
+              <p className="font-semibold mb-2">
+                {aiResult.followUp ? 'Iske baare ka jawab' : 'AI se bani jaankari, verify zaroor karein'}
+              </p>
+              <p className="leading-6 whitespace-pre-line">{aiResult.answer || aiResult.overview}</p>
+
+              {!aiResult.followUp && aiResult.source === 'ai' && (
+                <details className="mt-3 rounded-xl bg-white/70 p-3">
+                  <summary className="cursor-pointer font-semibold">
+                    Complete details (eligibility, roadmap, tips)
+                  </summary>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <InfoRow label="Required qualification" value={aiResult.qualification} />
+                    <InfoRow label="Age limit" value={aiResult.ageLimit} />
+                    <InfoRow label="Exams" value={aiResult.exams} />
+                    <InfoRow label="Physical / medical" value={aiResult.physicalCriteria} />
+                    <div className="rounded-xl border border-amber-200 p-3 sm:col-span-2">
+                      <p className="font-semibold">Roadmap</p>
+                      <ol className="mt-2 space-y-2">
+                        {(aiResult.roadmap || []).map((step, idx) => (
+                          <li key={idx} className="flex gap-2 leading-6">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div className="rounded-xl border border-amber-200 p-3 sm:col-span-2">
+                      <p className="font-semibold">Preparation tips</p>
+                      <ul className="mt-2 space-y-2">
+                        {(aiResult.preparationTips || []).map((tip, idx) => (
+                          <li key={idx} className="flex gap-2 leading-6">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
+                            <span>{tip}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  {aiResult.officialWebsite && aiResult.officialWebsite !== '#' && (
+                    <a
+                      href={aiResult.officialWebsite}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 inline-flex text-sm font-semibold text-brand-700 underline"
+                    >
+                      Official link
+                    </a>
+                  )}
+                </details>
+              )}
             </div>
           )}
 
@@ -391,9 +454,9 @@ function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQue
 
 function InfoRow({ label, value }) {
   return (
-    <div className="flex flex-col gap-1 border-b border-slate-100 py-3 last:border-b-0 sm:flex-row sm:gap-4">
-      <p className="w-full shrink-0 text-sm font-medium text-slate-500 sm:w-44">{label}</p>
-      <p className="text-sm text-slate-800">{value}</p>
+    <div className="flex flex-col gap-2 border-b border-slate-100 py-3 last:border-b-0 sm:grid sm:grid-cols-[120px_1fr] sm:gap-4 sm:py-2">
+      <p className="shrink-0 text-sm font-medium text-slate-500">{label}</p>
+      <p className="min-w-0 break-words text-sm leading-relaxed text-slate-800">{value}</p>
     </div>
   )
 }
@@ -590,13 +653,13 @@ function CareerPage({ career, navigate, selectedClass, setSelectedClass }) {
             </SectionCard>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-6 min-w-[320px]">
             <SectionCard
               title="Eligibility snapshot"
               subtitle="Quick details ek nazar mein."
               icon={<span className="text-base">✅</span>}
             >
-              <div className="rounded-xl border border-slate-100 px-4">
+              <div className="rounded-xl border border-slate-100 px-4 overflow-hidden">
                 <InfoRow label="Required qualification" value={career.qualification} />
                 <InfoRow label="Age limit" value={career.ageLimit} />
                 <InfoRow label="Attempts" value={career.attempts} />
@@ -680,8 +743,10 @@ export default function App() {
   const [aiResult, setAiResult] = useState(null)
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState(null)
+  const [aiContext, setAiContext] = useState(null)
   const [selectedClass, setSelectedClass] = useState('10th')
   const tryAcquireSearch = useRateLimiter(800)
+  const activeRequest = useRef(null)
 
   // Scroll to top on route change
   useEffect(() => {
@@ -700,123 +765,108 @@ export default function App() {
       document.getElementById('careers')?.scrollIntoView({ behavior: 'smooth' })
       return
     }
+
     const match = findCareer(q)
     if (match) {
       setNotFoundQuery('')
       setAiResult(null)
       setAiError(null)
+      setAiContext({ career: match.name, id: match.id, question: q, answer: '' })
       navigate(`/career/${match.id}`)
-    } else {
-      // Rate limit AI calls - max 1 request per 800ms
-      if (!tryAcquireSearch()) {
-        setAiError('Wait a moment before searching again.')
+      return
+    }
+
+    // Rate limit AI calls - max 1 request per 800ms
+    if (!tryAcquireSearch()) {
+      setAiError('Wait a moment before searching again.')
+      setAiLoading(false)
+      return
+    }
+
+    setNotFoundQuery(q)
+    setAiLoading(true)
+    setAiError(null)
+    setAiResult(null)
+
+    // Har nayi AI query ko pichle context ke saath bheje taaki follow-up jawab change ho sake
+    const context = aiContext || null
+    const contextParam = context
+      ? encodeURIComponent(JSON.stringify({
+          career: context.career || q,
+          question: context.question || '',
+          answer: context.answer || '',
+        }))
+      : ''
+
+    // Purani request abort karein taaki race condition na ho
+    if (activeRequest.current) {
+      activeRequest.current.abort()
+    }
+    const abortController = new AbortController()
+    activeRequest.current = abortController
+
+    try {
+      const cacheKey = `career-ai:${hashString(`${q.toLowerCase().trim()}::${contextParam || 'none'}`)}`
+      const cachedAi = localStorage.getItem(cacheKey)
+      if (cachedAi) {
+        const cachedData = JSON.parse(cachedAi)
+        if (validateAiResponse(cachedData)) {
+          setAiResult(cachedData)
+          setAiLoading(false)
+          activeRequest.current = null
+          return
+        }
+      }
+
+      const res = await fetch(
+        `${import.meta.env.BASE_URL}api/career?q=${encodeURIComponent(q)}${contextParam ? `&context=${contextParam}` : ''}`,
+        { cache: 'no-store', signal: abortController.signal }
+      )
+      if (!res.ok) {
+        let message = 'AI service error'
+        try {
+          const errData = await res.json()
+          message = errData.error || message
+        } catch {
+          // non-JSON response (e.g. static host without the API)
+        }
+        throw new Error(message)
+      }
+
+      const data = await res.json()
+      if (!data || !data.ai) throw new Error('AI service returned an unexpected response')
+
+      const answer = (data.answer || data.overview || '').toString()
+      if (!answer.trim()) throw new Error('AI service returned an empty answer')
+
+      const result = { ...data, answer, overview: data.overview || answer }
+
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(result))
+      } catch {
+        // Ignore localStorage errors
+      }
+
+      setAiResult(result)
+      setAiContext({ career: result.career || context?.career || q, id: context?.id || null, question: q, answer })
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        // Request aborted by a newer search; ignore silently
         setAiLoading(false)
         return
       }
-      setNotFoundQuery(q)
-      // Show AI-generated info for the query (if it looks like a career/study query)
-      setAiLoading(true)
-      setAiError(null)
+      console.error(err)
+      setAiError(err.message || 'AI service unavailable')
       setAiResult(null)
-      try {
-        // Check localStorage for cached AI result
-        const cacheKey = `ai_cache_${q.toLowerCase().slice(0, 30)}`
-        const cachedAi = localStorage.getItem(cacheKey)
-        if (cachedAi) {
-          const cachedData = JSON.parse(cachedAi)
-          if (validateAiResponse(cachedData)) {
-            setAiResult(cachedData)
-            setAiLoading(false)
-            // Optionally update cache from API (commented out)
-            // const res = await fetch(`/api/career?q=${encodeURIComponent(q)}`)
-            // if (res.ok) { const data = await res.json(); localStorage.setItem(cacheKey, JSON.stringify(data)) }
-            return
-          }
-        }
-        // Make API call
-        const res = await fetch(`/api/career?q=${encodeURIComponent(q)}`)
-        if (!res.ok) {
-          const errData = await res.json()
-          throw new Error(errData.error || 'AI service error')
-        }
-        const data = await res.json()
-        // Validate AI response has all required fields
-        if (data && data.ai && validateAiResponse(data)) {
-          // Cache the result in localStorage
-          try {
-            localStorage.setItem(cacheKey, JSON.stringify(data))
-          } catch {
-            // Ignore localStorage errors
-          }
-          setAiResult(data)
-        } else if (data && data.ai) {
-          // Invalid response, use safe defaults
-          setAiResult({
-            overview: 'Official notification check karein',
-            qualification: 'Official notification check karein',
-            exams: 'Official notification check karein',
-            ageLimit: 'Official notification check karein',
-            physicalCriteria: 'Official notification check karein',
-            roadmap: ['Official notification check karein'],
-            preparationTips: ['Official notification check karein'],
-            motivation: 'Official notification check karein',
-            officialWebsite: '#',
-            source: 'fallback_validation'
-          })
-        } else {
-          // No AI data returned
-          setAiResult({
-            overview: 'Kya aap kisi career ya course baare mein pooch rahe hain? Seedhe career name ya goal likh kar dikhayein.',
-            qualification: '',
-            exams: '',
-            ageLimit: '',
-            physicalCriteria: '',
-            roadmap: [],
-            preparationTips: [],
-            motivation: '',
-            officialWebsite: '#',
-            source: 'politely_redirect'
-          })
-        }
-      } catch (err) {
-        console.error(err)
-        setAiError(err.message || 'AI service unavailable')
-        // Show polite message if query not about studies/career
-        if (!/engineer|doctor|teacher|lawyer|ips|ias|bank|ca|web|developer|computer|maths|science|medical|engineering|police|army|law|management|mba|btech|mbbs|neet|jee|clat|ctet|upsc/.test(q.toLowerCase())) {
-          setAiResult({
-            overview: 'Kya aap kisi career ya course baare mein pooch rahe hain? Seedhe career name ya goal likh kar dikhayein.',
-            qualification: '',
-            exams: '',
-            ageLimit: '',
-            physicalCriteria: '',
-            roadmap: [],
-            preparationTips: [],
-            motivation: '',
-            officialWebsite: '#',
-            source: 'politely_redirect'
-          })
-        } else {
-          setAiResult({
-            overview: 'AI service currently unavailable. Kripya thora baad mein try karein.',
-            qualification: '',
-            exams: '',
-            ageLimit: '',
-            physicalCriteria: '',
-            roadmap: [],
-            preparationTips: [],
-            motivation: '',
-            officialWebsite: '#',
-          })
-        }
-      } finally {
-        setAiLoading(false)
-      }
-      // keep user on home and show not-found
-      if (route.name !== 'home') navigate('/')
-      setTimeout(() => {
-        document.getElementById('career-search')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      }, 50)
+    } finally {
+      setAiLoading(false)
+      activeRequest.current = null
     }
+
+    if (route.name !== 'home') navigate('/')
+    setTimeout(() => {
+      document.getElementById('career-search')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 50)
   }
 
   const focusSearch = () => {
@@ -828,7 +878,9 @@ export default function App() {
   }
 
   const openCareer = (id) => {
+    const career = getCareerById(id)
     setNotFoundQuery('')
+    if (career) setAiContext({ career: career.name, id })
     navigate(`/career/${id}`)
   }
 
