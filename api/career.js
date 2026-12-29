@@ -14,7 +14,7 @@ export default async function handler(req) {
   }
 
   // Simple check: if query contains no study/career keywords, politely say so
-  const studyKeywords = ['engineer', 'doctor', 'teacher', 'lawyer', 'ips', 'ias', 'bank', 'ca', 'web', 'developer', 'computer', 'maths', 'science', 'medical', 'engineering', 'police', 'army', 'law', 'management', 'mba', 'bba', 'btech', 'mbbs', 'neet', 'jeet', 'clat', 'ctet', 'upsc'];
+  const studyKeywords = ['engineer', 'doctor', 'teacher', 'lawyer', 'ips', 'ias', 'bank', 'ca', 'web', 'developer', 'computer', 'maths', 'science', 'medical', 'engineering', 'police', 'army', 'law', 'management', 'mba', 'bba', 'btech', 'mbbs', 'neet', 'jee', 'clat', 'ctet', 'upsc'];
   const lower = limitedQuery.toLowerCase();
   const hasStudyKeyword = studyKeywords.some(k => lower.includes(k));
   if (!hasStudyKeyword) {

@@ -1,32 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import careersData from './data/careers.json'
 
-// Cached careers data (loaded once)
-const useCachedCareers = () => {
-  const [data, setData] = useState(() => {
-    try {
-      const cached = localStorage.getItem('careers_data')
-      return cached ? JSON.parse(cached) : careersData
-    } catch {
-      return careersData
-    }
-  })
-  useEffect(() => {
-    try {
-      localStorage.setItem('careers_data', JSON.stringify(careersData))
-    } catch {
-      // Ignore localStorage errors
-    }
-  }, [])
-  return data
-}
-
-// Rate limiter for API calls
-const useRateLimiter = (interval = 1000) => {
-  const [lastCall, setLastCall] = useState(0)
-  const canCall = Date.now() - lastCall >= interval
-  const recordCall = () => setLastCall(Date.now())
-  return { canCall, recordCall }
+// Rate limiter for API calls (ref-based so it stays stable across re-renders)
+const useRateLimiter = (interval = 800) => {
+  const lastCallRef = useRef(0)
+  return () => {
+    const now = Date.now()
+    if (now - lastCallRef.current < interval) return false
+    lastCallRef.current = now
+    return true
+  }
 }
 
 const CLASS_OPTIONS = [
@@ -283,7 +266,7 @@ function NotFound({ query, onPick }) {
   )
 }
 
-function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQuery, onPickCareer, searchInputId }) {
+function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQuery, onPickCareer, searchInputId, aiResult, aiError, aiLoading }) {
   return (
     <main>
       {/* Hero */}
@@ -323,19 +306,22 @@ function HomePage({ navigate, searchValue, setSearchValue, onSearch, notFoundQue
 
           {notFoundQuery && <NotFound query={notFoundQuery} onPick={onPickCareer} />}
 
-{notFoundQuery && aiResult && aiResult.source !== 'politely_redirect' && (
-  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900" aria-live="polite" aria-label="AI generated career information">
-    <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
-    <p dangerouslySetInnerHTML={{ __html: aiResult.overview }} />
-  </div>
-)}
+          {notFoundQuery && aiLoading && !aiResult && (
+            <div className="mt-6 text-sm text-slate-500" aria-live="polite">
+              AI se jaankari la rahe hain...
+            </div>
+          )}
 
-{notFoundQuery && aiResult && aiResult.source === 'politely_redirect' && (
-  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-10 p-4 text-sm text-amber-900" aria-live="polite" aria-label="AI generated career information">
-    <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
-    <p>{aiResult.overview}</p>
-  </div>
-)}
+          {notFoundQuery && aiResult && (
+            <div
+              className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
+              aria-live="polite"
+              aria-label="AI generated career information"
+            >
+              <p className="font-semibold mb-2">AI se bani jaankari, verify zaroor karein</p>
+              <p>{aiResult.overview}</p>
+            </div>
+          )}
 
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-blue-100 bg-white/80 p-4">
@@ -434,10 +420,6 @@ function SectionCard({ title, subtitle, children, icon }) {
 function CareerPage({ career, navigate, selectedClass, setSelectedClass }) {
   const stageSteps = career.roadmap[selectedClass] || []
   const otherStages = CLASS_OPTIONS.filter((c) => c.value !== selectedClass)
-
-  const handlePrint = () => {
-    window.print()
-  }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
@@ -699,6 +681,7 @@ export default function App() {
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState(null)
   const [selectedClass, setSelectedClass] = useState('10th')
+  const tryAcquireSearch = useRateLimiter(800)
 
   // Scroll to top on route change
   useEffect(() => {
@@ -717,18 +700,19 @@ export default function App() {
       document.getElementById('careers')?.scrollIntoView({ behavior: 'smooth' })
       return
     }
-    // Rate limit check - max 1 request per 800ms
-    if (!rateLimiter.canCall) {
-      setAiError('Wait a moment before searching again.')
-      setAiLoading(false)
-      return
-    }
-    rateLimiter.recordCall()
     const match = findCareer(q)
     if (match) {
       setNotFoundQuery('')
+      setAiResult(null)
+      setAiError(null)
       navigate(`/career/${match.id}`)
     } else {
+      // Rate limit AI calls - max 1 request per 800ms
+      if (!tryAcquireSearch()) {
+        setAiError('Wait a moment before searching again.')
+        setAiLoading(false)
+        return
+      }
       setNotFoundQuery(q)
       // Show AI-generated info for the query (if it looks like a career/study query)
       setAiLoading(true)
@@ -798,7 +782,7 @@ export default function App() {
         console.error(err)
         setAiError(err.message || 'AI service unavailable')
         // Show polite message if query not about studies/career
-        if (!/engineer|doctor|teacher|lawyer|ips|ias|bank|ca|web|developer|computer|maths|science|medical|engineering|police|army|law|management|mba|btech|mbbs|neet|jeet|clat|ctet|upsc/.test(q.toLowerCase())) {
+        if (!/engineer|doctor|teacher|lawyer|ips|ias|bank|ca|web|developer|computer|maths|science|medical|engineering|police|army|law|management|mba|btech|mbbs|neet|jee|clat|ctet|upsc/.test(q.toLowerCase())) {
           setAiResult({
             overview: 'Kya aap kisi career ya course baare mein pooch rahe hain? Seedhe career name ya goal likh kar dikhayein.',
             qualification: '',
@@ -894,6 +878,9 @@ export default function App() {
           setSearchValue={setSearchValue}
           onSearch={handleSearch}
           notFoundQuery={notFoundQuery}
+          aiResult={aiResult}
+          aiError={aiError}
+          aiLoading={aiLoading}
           onPickCareer={openCareer}
           searchInputId="career-search"
         />
